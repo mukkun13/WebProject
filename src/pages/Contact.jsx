@@ -6,6 +6,7 @@ import { Button } from '../components/ui/Button';
 import { Input } from '../components/ui/Input';
 import { Textarea } from '../components/ui/Textarea';
 import { useToast } from '../hooks/use-toast';
+import emailjs from '@emailjs/browser';
 
 const Contact = () => {
   const { t } = useLanguage();
@@ -29,29 +30,56 @@ const Contact = () => {
     });
   };
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setIsSubmitting(true);
+const handleSubmit = async (e) => {
+  e.preventDefault();
+  setIsSubmitting(true);
 
-    // Simulate form submission
-    setTimeout(() => {
-      toast({
-        title: t({ en: 'Message Sent!', id: 'Pesan Terkirim!' }),
-        description: t({
-          en: 'Thank you for contacting us. We will respond within 24 hours.',
-          id: 'Terima kasih telah menghubungi kami. Kami akan merespons dalam 24 jam.'
-        })
-      });
-      
-      setFormData({
-        name: '',
-        email: '',
-        country: '',
-        message: ''
-      });
-      setIsSubmitting(false);
-    }, 1500);
-  };
+  try {
+    // Panggil EmailJS API
+    await emailjs.send(
+      'service_ten91fk',
+      'template_kwhmvkp',
+      {
+        name: formData.name,
+        email: formData.email,
+        country: formData.country,
+        message: formData.message
+      },
+      'mlAjiLCyZqGC-YVgG' // Pastikan ini adalah Public Key yang BENAR
+    );
+
+    // Ini akan dijalankan HANYA JIKA emailjs.send() berhasil
+    toast({
+      title: t({ en: 'Message Sent!', id: 'Pesan Terkirim!' }),
+      description: t({
+        en: 'We have received your message and will respond soon.',
+        id: 'Kami telah menerima pesan Anda dan akan segera merespons.'
+      })
+    });
+
+    setFormData({
+      name: '',
+      email: '',
+      country: '',
+      message: ''
+    });
+
+  } catch (error) {
+    // Ini menangani kegagalan EmailJS ATAU kesalahan JavaScript sinkron
+    console.error("Email sending failed:", error); 
+    toast({
+      title: t({ en: 'Failed!', id: 'Gagal!' }),
+      description: t({
+        en: 'Something went wrong. Please check the console for details.',
+        id: 'Terjadi kesalahan. Silakan periksa konsol untuk detail.'
+      }),
+      variant: 'destructive'
+    });
+  } finally {
+    // BARIS INI SELALU HARUS DIJALANKAN, baik sukses maupun gagal
+    setIsSubmitting(false); 
+  }
+};
 
   const contactInfo = [
     {
@@ -63,8 +91,8 @@ const Contact = () => {
     {
       icon: Mail,
       title: { en: 'Email Us', id: 'Email Kami' },
-      content: { en: 'info@evorattan.com', id: 'info@evorattan.com' },
-      link: 'mailto:info@evorattan.com'
+      content: { en: 'Evoexport8@gmail.com', id: 'Evoexport8@gmail.com' },
+      link: 'mailto:Evoexport8@gmail.com'
     },
     {
       icon: Phone,
@@ -80,7 +108,7 @@ const Contact = () => {
       <section className="relative py-20 bg-gradient-to-br from-[#FAF9F7] via-[#F5F2EB] to-[#EBDDC2] overflow-hidden">
         <div className="absolute inset-0 opacity-5">
           <div className="absolute top-10 right-10 w-72 h-72 bg-[#3C6E71] rounded-full blur-3xl" />
-        </div>
+        </div>  
         
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <span className="text-sm font-medium text-[#A47551] uppercase tracking-wider">
@@ -103,7 +131,7 @@ const Contact = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-5 gap-12">
             {/* Contact Info */}
-            <div className="lg:col-span-2 space-y-8">
+            <div className="lg:col-span-2 text-left space-y-8">
               <div>
                 <h2 className="text-3xl font-light text-[#2C2C2C] mb-4">
                   {t({ en: 'Let\'s Connect', id: 'Mari Terhubung' })}
@@ -165,7 +193,7 @@ const Contact = () => {
                 </h3>
                 <form onSubmit={handleSubmit} className="space-y-6">
                   <div>
-                    <label className="block text-sm font-medium text-[#2C2C2C] mb-2">
+                    <label className="block text-left font-medium text-[#2C2C2C] mb-2">
                       {t({ en: 'Name', id: 'Nama' })} *
                     </label>
                     <Input
@@ -180,7 +208,7 @@ const Contact = () => {
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-[#2C2C2C] mb-2">
+                    <label className="block text-left font-medium text-[#2C2C2C] mb-2">
                       {t({ en: 'Email', id: 'Email' })} *
                     </label>
                     <Input
@@ -195,7 +223,7 @@ const Contact = () => {
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-[#2C2C2C] mb-2">
+                    <label className="block text-left font-medium text-[#2C2C2C] mb-2">
                       {t({ en: 'Country', id: 'Negara' })} *
                     </label>
                     <Input
@@ -210,7 +238,7 @@ const Contact = () => {
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-[#2C2C2C] mb-2">
+                    <label className="block text-left font-medium text-[#2C2C2C] mb-2">
                       {t({ en: 'Message', id: 'Pesan' })} *
                     </label>
                     <Textarea

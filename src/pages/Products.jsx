@@ -3,7 +3,7 @@ import { Download } from 'lucide-react';
 import ProductCard from '../components/ProductCard';
 import { products, categories } from '../data/products';
 import { useLanguage } from '../context/LanguageContext';
-import { Button } from '../components/ui/button';
+import { Button } from '../components/ui/Button';
 
 const Products = () => {
   const { t } = useLanguage();

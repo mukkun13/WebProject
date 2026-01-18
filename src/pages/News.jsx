@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Calendar, Tag, ArrowRight } from 'lucide-react';
 import { news } from '../data/news';
 import { useLanguage } from '../context/LanguageContext';
-import { Button } from '../components/ui/button';
+import { Button } from '../components/ui/Button';
 
 const News = () => {
   const { t } = useLanguage();

@@ -82,8 +82,8 @@ const AboutSection = () => {
             </h3>
             <p className="text-[#6B4E37] leading-relaxed">
               {t({
-                en: 'To become the world\'s most trusted source of sustainable rattan furniture, setting the standard for quality craftsmanship, environmental responsibility, and fair trade practices.',
-                id: 'Menjadi sumber furniture rotan berkelanjutan paling terpercaya di dunia, menetapkan standar untuk kualitas kerajinan, tanggung jawab lingkungan, dan praktik perdagangan adil.'
+                en: 'To become a globally recognized and trusted exporter of rattan Furniture products, and the preferred choice of international buyers.',
+                id: 'Menjadi eksportir produk furnitur rotan yang diakui secara global dan dipercaya, serta pilihan utama bagi pembeli internasional.'
               })}
             </p>
           </div>
@@ -104,8 +104,8 @@ const AboutSection = () => {
             </h3>
             <p className="text-[#6B4E37] leading-relaxed">
               {t({
-                en: 'To preserve Lombok\'s traditional weaving heritage while providing sustainable livelihoods for local artisan families, and to deliver exceptional rattan furniture that brings natural beauty to homes worldwide.',
-                id: 'Untuk melestarikan warisan anyaman tradisional Lombok sambil menyediakan mata pencaharian berkelanjutan untuk keluarga pengrajin lokal, dan menghadirkan furniture rotan luar biasa yang membawa keindahan alami ke rumah-rumah di seluruh dunia.'
+                en: 'Evorattan focuses on providing high-quality rattan furniture that meets international standards, supported by a precise, efficient, and sustainable production process. With professional and transparent services, we continue to strengthen trust and foster long-term partnerships with buyers from various countries.',
+                id: 'Evorattan berfokus menyediakan furnitur rotan berkualitas tinggi sesuai standar internasional, didukung proses produksi yang presisi, efisien, dan berkelanjutan. Dengan layanan profesional dan transparan, kami terus memperkuat kepercayaan serta membina kemitraan jangka panjang dengan pembeli dari berbagai negara.'
               })}
             </p>
           </div>

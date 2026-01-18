@@ -12,7 +12,7 @@ const HeroSection = () => {
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-[#FAF9F7] via-[#F5F2EB] to-[#EBDDC2]">
       {/* Decorative Elements */}
-      <div className="absolute inset-0 opacity-5">
+      <div className="absolute inset-`0 opacity-5">
         <div className="absolute top-20 left-10 w-64 h-64 bg-[#A47551] rounded-full blur-3xl" />
         <div className="absolute bottom-20 right-10 w-96 h-96 bg-[#3C6E71] rounded-full blur-3xl" />
       </div>
@@ -29,28 +29,27 @@ const HeroSection = () => {
               {t({ en: 'Sustainable • Handmade • Premium', id: 'Berkelanjutan • Buatan Tangan • Premium' })}
             </span>
           </div>
-
           {/* Main Heading */}
-          <h1 className="text-5xl sm:text-6xl lg:text-7xl font-light text-[#2C2C2C] leading-tight">
+          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-light text-[#2C2C2C] leading-tight text-left">
             {t({
               en: (
                 <>
-                  Bringing the <span className="font-serif italic text-[#A47551]">Warmth</span> of Lombok's Handcrafted Rattan
+                  Global trade innovation and sustainable export growth for Indonesian Rattan Furniture products. Crafting Sustainable Rattan Furniture for Global Markets | Handcrafted, Eco-Friendly, Export Quality.
                 </>
               ),
               id: (
                 <>
-                  Membawa <span className="font-serif italic text-[#A47551]">Kehangatan</span> Rotan Buatan Tangan Lombok
+                  Inovasi Perdagangan Global dan Pertumbuhan Ekspor Berkelanjutan untuk Produk Furnitur Rotan Indonesia. Membuat Furnitur Rotan Berkelanjutan untuk Pasar Global │ Buatan Tangan, Ramah Lingkungan, Kualitas Ekspor.
                 </>
               )
             })}
           </h1>
 
           {/* Subheading */}
-          <p className="text-lg sm:text-xl text-[#6B4E37] max-w-2xl mx-auto leading-relaxed">
+          <p className="text-lg sm:text-xl text-[#6B4E37] max-w-1xl mx-auto leading-relaxed text-left">
             {t({
-              en: 'Discover sustainable rattan furniture that connects tropical artistry with global living spaces.',
-              id: 'Temukan furniture rotan berkelanjutan yang memadukan seni tropis dengan gaya hidup modern dunia.'
+              en: 'vorattan is a trusted manufacturer and exporter of premium rattan furniture based in Lombok, Indonesia. Operating under CV. Mutiara Nusa, we bring Indonesia’s finest natural craftsmanship to the global market with sustainable, export-ready production.',
+              id: 'Evorattan adalah produsen dan eksportir furnitur rotan premium dari Lombok, Indonesia. Beroperasi di bawah CV. Mutiara Nusa, kami menghadirkan kerajinan alami terbaik Indonesia ke pasar global melalui produksi yang berkelanjutan dan siap ekspor.'
             })}
           </p>
 
@@ -77,13 +76,13 @@ const HeroSection = () => {
           {/* Stats */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 pt-12 max-w-3xl mx-auto">
             <div className="text-center space-y-1">
-              <div className="text-3xl sm:text-4xl font-light text-[#A47551]">20+</div>
+              <div className="text-3xl sm:text-4xl font-light text-[#A47551]">40+</div>
               <div className="text-xs sm:text-sm text-[#8B7D6B] uppercase tracking-wide">
                 {t({ en: 'Countries', id: 'Negara' })}
               </div>
             </div>
             <div className="text-center space-y-1">
-              <div className="text-3xl sm:text-4xl font-light text-[#A47551]">5+</div>
+              <div className="text-3xl sm:text-4xl font-light text-[#A47551]">9+</div>
               <div className="text-xs sm:text-sm text-[#8B7D6B] uppercase tracking-wide">
                 {t({ en: 'Years', id: 'Tahun' })}
               </div>

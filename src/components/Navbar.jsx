@@ -3,7 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, Globe } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { Button } from "./ui/Button";
-
+import logo from '../assets/logo.jpeg';
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -22,20 +22,35 @@ const Navbar = () => {
 
   const isActive = (path) => location.pathname === path;
 
+  // ⭐ Always scroll to top
+  const scrollToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
+
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-[#FAF9F7]/95 backdrop-blur-md border-b border-[#EBDDC2]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-20">
-          {/* Logo */}
-          <Link to="/" className="flex items-center space-x-3 group">
-            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#A47551] to-[#6B4E37] flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
-              <span className="text-white font-serif text-xl">E</span>
+          
+         {/* Logo */}
+          <Link 
+            to="/" 
+            onClick={scrollToTop}
+            className="flex items-center space-x-3 group"
+          >
+            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#A47551] to-[#6B4E37] flex items-center justify-center overflow-hidden transition-transform duration-300 group-hover:scale-110">
+              <img
+                src={logo}
+                alt="Evorattan Logo"
+                className="w-full h-full object-cover"
+              />
             </div>
+
             <div>
-              <h1 className="text-2xl font-serif text-[#2C2C2C] tracking-tight">Evorattan</h1>
-              <p className="text-xs text-[#8B7D6B] tracking-wide uppercase">Fashion Brand</p>
+              <h1 className="text-2xl font-serif text-[#2C2C2C] tracking-tight">
+                EvoExspor
+              </h1>
             </div>
           </Link>
+
 
           {/* Desktop Navigation */}
           <div className="hidden lg:flex items-center space-x-8">
@@ -43,6 +58,7 @@ const Navbar = () => {
               <Link
                 key={link.path}
                 to={link.path}
+                onClick={scrollToTop}
                 className={`text-sm tracking-wide uppercase transition-all duration-300 relative ${
                   isActive(link.path)
                     ? 'text-[#A47551] font-medium'
@@ -73,30 +89,24 @@ const Navbar = () => {
             <button
               onClick={() => setIsOpen(!isOpen)}
               className="lg:hidden p-2 rounded-lg hover:bg-[#EBDDC2]/50 transition-colors"
-              aria-label="Toggle menu"
             >
-              {isOpen ? (
-                <X className="w-6 h-6 text-[#2C2C2C]" />
-              ) : (
-                <Menu className="w-6 h-6 text-[#2C2C2C]" />
-              )}
+              {isOpen ? <X className="w-6 h-6 text-[#2C2C2C]" /> : <Menu className="w-6 h-6 text-[#2C2C2C]" />}
             </button>
           </div>
         </div>
       </div>
 
       {/* Mobile Menu */}
-      <div
-        className={`lg:hidden transition-all duration-300 ease-in-out overflow-hidden ${
-          isOpen ? 'max-h-screen opacity-100' : 'max-h-0 opacity-0'
-        }`}
-      >
+      <div className={`lg:hidden transition-all duration-300 overflow-hidden ${isOpen ? 'max-h-screen opacity-100' : 'max-h-0 opacity-0'}`}>
         <div className="px-4 pt-2 pb-6 space-y-3 bg-[#FAF9F7] border-t border-[#EBDDC2]">
           {navLinks.map((link) => (
             <Link
               key={link.path}
               to={link.path}
-              onClick={() => setIsOpen(false)}
+              onClick={() => {
+                scrollToTop();
+                setIsOpen(false);
+              }}
               className={`block px-4 py-3 rounded-lg text-sm tracking-wide uppercase transition-all ${
                 isActive(link.path)
                   ? 'bg-[#A47551] text-white'
@@ -106,6 +116,7 @@ const Navbar = () => {
               {t(link.label)}
             </Link>
           ))}
+
           <button
             onClick={() => {
               toggleLanguage();

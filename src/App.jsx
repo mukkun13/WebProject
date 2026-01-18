@@ -4,6 +4,7 @@ import { LanguageProvider } from './context/LanguageContext';
 import { Toaster } from "sonner";
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
+import ScrollToTop from "./components/ScrollToTop";
 import Home from './pages/Home';
 import About from './pages/About';
 import Products from './pages/Products';
@@ -11,6 +12,7 @@ import Gallery from './pages/Gallery';
 import Teams from './pages/Teams';
 import News from './pages/News';
 import Contact from './pages/Contact';
+
 import './App.css';
 
 function App() {
@@ -19,6 +21,7 @@ function App() {
       <BrowserRouter>
         <div className="App">
           <Navbar />
+           <ScrollToTop />
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/about" element={<About />} />
